@@ -6,7 +6,7 @@ const Reactagotchi = () => {
     useEffect(() => {
         const interval = setInterval(() => {
             setHunger(prev => Math.max(prev - 10, 0));
-        }, 5000);
+        }, 10000);
 
         return () => clearInterval(interval);
     }, []);
