@@ -6,6 +6,7 @@ const Reactagotchi = () => {
     const [hunger, setHunger] = useState(100);
     const [mood, setMood] = useState(100);
     const [isFeeding, setIsFeeding] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
 
     useEffect(() => {
         const hungerInterval = setInterval(() => {
@@ -38,12 +39,26 @@ const Reactagotchi = () => {
         setIsFeeding(false);
     };
 
+    const handleBackFromPlay = () => {
+        setIsPlaying(false);
+    };
+
     return (
         <div className="pet-container">
-            {!isFeeding ? (
-                <MainScreen hunger={hunger} mood={mood} onFeed={feedClick}/>
-            ) : (
+            {!isPlaying ? (
+                <Playtime
+                    onPlayResult={(change) =>
+                        setMood((prev) => Math.min(Math.max(prev + change, 0), 100))
+                    }
+                    onBack={handleBackFromPlay}
+                />
+            ) : !isFeeding ? (
                 <Feed onMeal={feedPet} onTreat={treatPet}/>
+            ) : (
+                <>
+                    <MainScreen hunger={hunger} mood={mood} onFeed={feedClick}/>
+                    <button onClick={() => setIsPlaying(true)}>🎲 Play</button>
+                </>
             )}
         </div>
     );
