@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 
-const Playtime = ({onPlayResut, onBack}) => {
+const Playtime = ({onPlayResult, onBack}) => {
     const [gameResult, setGameResult] = useState(null);
     const [userChoice, setUserChoice] = useState(null);
     const [feedback, setFeedback] = useState("");
