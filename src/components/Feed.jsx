@@ -1,21 +1,12 @@
 import React from "react";
-import {useState, useEffect} from "react";
 
-const Feed = () => {
-    const feedPet = () => {
-        setHunger(prev => Math.min(prev + 20, 100));
-    };
-
-    const treatPet = () => {
-        setHunger(prev => Math.min(prev + 10, 100));
-        setMood(prev => Math.min(prev + 10, 100));
-    };
-
+const Feed = ({onMeal, onTreat}) => {
     return (
-        <div className="pet-container">
-            <button onClick={feedPet}>Meal</button>
-            <button onClick={treatPet}>Treat</button>
-        </div>
+        <>
+            <h3>What do you want to do ?</h3>
+            <button onClick={onMeal}>🍛 Meal (+20 hunger)</button>
+            <button onClick={onTreat}>🍬 Treat (+10 hunger, +5 mood)</button>
+        </>
     );
 };
 
