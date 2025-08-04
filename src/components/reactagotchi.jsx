@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import MainScreen from "./MainScreen.jsx";
 import Feed from "./Feed.jsx";
+import Playtime from "./Playtime.jsx";
 
 const Reactagotchi = () => {
     const [hunger, setHunger] = useState(100);
