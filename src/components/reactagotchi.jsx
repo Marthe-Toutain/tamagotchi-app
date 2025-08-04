@@ -6,9 +6,9 @@ import Playtime from "./Playtime.jsx";
 const Reactagotchi = () => {
     const [hunger, setHunger] = useState(100);
     const [mood, setMood] = useState(100);
-    const [isFeeding, setIsFeeding] = useState(false);
-    const [isPlaying, setIsPlaying] = useState(false);
+    const [screen, setScreen] = useState("main");
 
+    // timer
     useEffect(() => {
         const hungerInterval = setInterval(() => {
             setHunger(prev => Math.max(prev - 10, 0));
@@ -25,41 +25,45 @@ const Reactagotchi = () => {
         return () => clearInterval(moodInterval);
     }, []);
 
-    const feedClick = () => {
-        setIsFeeding(true);
-    };
-
+    //Actions
     const feedPet = () => {
         setHunger(prev => Math.min(prev + 20, 100));
-        setIsFeeding(false);
+        setScreen("main");
     };
 
     const treatPet = () => {
         setHunger(prev => Math.min(prev + 10, 100));
         setMood(prev => Math.min(prev + 5, 100));
-        setIsFeeding(false);
+        setScreen("main");
     };
 
-    const handleBackFromPlay = () => {
-        setIsPlaying(false);
+    const handlePlayResult = (change) => {
+        setMood((prev) => Math.min(Math.max(prev + change, 0), 100));
+        setScreen("main");
     };
 
     return (
         <div className="pet-container">
-            {!isPlaying ? (
-                <Playtime
-                    onPlayResult={(change) =>
-                        setMood((prev) => Math.min(Math.max(prev + change, 0), 100))
-                    }
-                    onBack={handleBackFromPlay}
-                />
-            ) : !isFeeding ? (
-                <Feed onMeal={feedPet} onTreat={treatPet}/>
-            ) : (
+            {screen === "main" && (
                 <>
-                    <MainScreen hunger={hunger} mood={mood} onFeed={feedClick}/>
-                    <button onClick={() => setIsPlaying(true)}>🎲 Play</button>
+                    <MainScreen
+                        hunger={hunger}
+                        mood={mood}
+                        onFeed={() => setScreen("feed")}
+                    />
+                    <button onClick={() => setScreen("play")}>🎲 Play</button>
                 </>
+            )}
+
+            {screen === "feed" && (
+                <Feed onMeal={feedPet} on Treat={treatPet}/>
+            )}
+
+            {screen === "play" && (
+                <Playtime
+                    onPlayResult={handlePlayResult}
+                    onBack={() => setScreen("main")}
+                />
             )}
         </div>
     );
