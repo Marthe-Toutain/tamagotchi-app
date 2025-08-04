@@ -57,7 +57,10 @@ const Reactagotchi = () => {
             )}
 
             {screen === "feed" && (
-                <Feed onMeal={feedPet} on Treat={treatPet}/>
+                <Feed
+                    onMeal={feedPet}
+                    onTreat={treatPet}
+                    onBack={() => setScreen("main")}/>
             )}
 
             {screen === "playtime" && (
