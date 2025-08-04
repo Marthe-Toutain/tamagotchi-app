@@ -7,7 +7,7 @@ const MainScreen = ({hunger, mood, onFeed}) => {
             <p>Hunger : {hunger}%</p>
             <p>Happy : {mood}%</p>
 
-            <button onClick={Feed}>🍗 Feed</button>
+            <button onClick={onFeed}>🍗 Feed</button>
         </div>
     );
 };

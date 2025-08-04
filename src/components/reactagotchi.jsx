@@ -43,7 +43,7 @@ const Reactagotchi = () => {
             {!isFeeding ? (
                 <MainScreen hunger={hunger} mood={mood} onFeed={feedClick}/>
             ) : (
-                <Feed onMeal={feetPet} onTreat={treatPet}/>
+                <Feed onMeal={feedPet} onTreat={treatPet}/>
             )}
         </div>
     );
