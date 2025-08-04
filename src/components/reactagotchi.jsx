@@ -3,12 +3,13 @@ import MainScreen from "./MainScreen.jsx";
 import Feed from "./Feed.jsx";
 import Playtime from "./Playtime.jsx";
 
+//States
 const Reactagotchi = () => {
     const [hunger, setHunger] = useState(100);
     const [mood, setMood] = useState(100);
     const [screen, setScreen] = useState("main");
 
-    // timer
+    // Timer
     useEffect(() => {
         const hungerInterval = setInterval(() => {
             setHunger(prev => Math.max(prev - 10, 0));
@@ -39,9 +40,9 @@ const Reactagotchi = () => {
 
     const handlePlayResult = (change) => {
         setMood((prev) => Math.min(Math.max(prev + change, 0), 100));
-        setScreen("main");
     };
 
+    //Build
     return (
         <div className="pet-container">
             {screen === "main" && (
@@ -51,7 +52,7 @@ const Reactagotchi = () => {
                         mood={mood}
                         onFeed={() => setScreen("feed")}
                     />
-                    <button onClick={() => setScreen("play")}>🎲 Play</button>
+                    <button onClick={() => setScreen("playtime")}>🎲 Play</button>
                 </>
             )}
 
@@ -59,7 +60,7 @@ const Reactagotchi = () => {
                 <Feed onMeal={feedPet} on Treat={treatPet}/>
             )}
 
-            {screen === "play" && (
+            {screen === "playtime" && (
                 <Playtime
                     onPlayResult={handlePlayResult}
                     onBack={() => setScreen("main")}
