@@ -10,10 +10,10 @@ const Playtime = ({onPlayResult, onBack}) => {
         setUserChoice(choice);
         setGameResult(randomChoice);
 
-        onPlayResult(randomChoice === choice ? 2.5 : -0.5);
+        onPlayResult(randomChoice === choice ? 1 : -0.5);
 
         if (randomChoice === choice) {
-            setFeedback("Congrats, Reactagotchi is happy ! (Mood : +2.5)")
+            setFeedback("Congrats, Reactagotchi is happy ! (Mood : +1)")
         } else {
             setFeedback("Oops ... Reactagotchi is confused... Try again. (Mood : -0.5)")
         };

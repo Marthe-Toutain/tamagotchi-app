@@ -12,29 +12,29 @@ const Reactagotchi = () => {
     // Timer
     useEffect(() => {
         const hungerInterval = setInterval(() => {
-            setHunger(prev => Math.max(prev - 10, 0));
-        }, 10000);
+            setHunger(prev => Math.max(prev - 5, 0));
+        }, 20000);
 
         return () => clearInterval(hungerInterval);
     }, []);
 
     useEffect(() => {
         const moodInterval = setInterval(() => {
-            setMood(prev => Math.max(prev - 5, 0));
-        }, 10000);
+            setMood(prev => Math.max(prev - 2, 0));
+        }, 20000);
 
         return () => clearInterval(moodInterval);
     }, []);
 
     //Actions
     const feedPet = () => {
-        setHunger(prev => Math.min(prev + 20, 100));
+        setHunger(prev => Math.min(prev + 10, 100));
         setScreen("main");
     };
 
     const treatPet = () => {
-        setHunger(prev => Math.min(prev + 10, 100));
-        setMood(prev => Math.min(prev + 5, 100));
+        setHunger(prev => Math.min(prev + 5, 100));
+        setMood(prev => Math.min(prev + 2, 100));
         setScreen("main");
     };
 
